@@ -8,125 +8,114 @@
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-
-body{
-margin:0;
-font-family:'Quicksand',sans-serif;
-background:#fffaf5;
-color:#5a4a4a;
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  background: #fffaf5;
+  color: #5a4a4a;
 }
 
-/* header */
-
-header{
-background:#f7c6d9;
-padding:28px;
-text-align:center;
-font-size:32px;
-letter-spacing:2px;
+/* Header */
+header {
+  background: #f7c6d9;
+  padding: 28px;
+  text-align: center;
+  font-size: 32px;
+  letter-spacing: 2px;
 }
 
-/* nav */
-
-nav{
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
-background:#cfe8cf;
-padding:12px;
+/* Nav */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: #cfe8cf;
+  padding: 12px;
 }
 
-nav button{
-border:none;
-background:white;
-padding:9px 15px;
-border-radius:20px;
-cursor:pointer;
-font-size:14px;
-transition:0.2s;
+nav button {
+  border: none;
+  background: white;
+  padding: 9px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.2s;
 }
 
-nav button:hover{
-background:#fff0f6;
+nav button:hover {
+  background: #fff0f6;
 }
 
-/* layout */
-
-.container{
-max-width:950px;
-margin:auto;
-padding:20px;
+/* Layout */
+.container {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
 }
 
-/* cards */
-
-.card{
-background:white;
-padding:20px;
-margin:18px 0;
-border-radius:22px;
-box-shadow:0 6px 14px rgba(0,0,0,0.05);
+/* Cards */
+.card {
+  background: white;
+  padding: 20px;
+  margin: 18px 0;
+  border-radius: 22px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05);
 }
 
-/* hidden */
-
-.hidden{
-display:none;
+/* Hidden */
+.hidden {
+  display: none;
 }
 
-/* timer */
-
-.timer{
-font-size:40px;
-text-align:center;
-margin:12px;
+/* Timer */
+.timer {
+  font-size: 38px;
+  text-align: center;
+  margin: 12px;
 }
 
-/* progress */
-
-.progress{
-height:14px;
-background:#ffeef5;
-border-radius:20px;
+/* Progress */
+.progress {
+  height: 14px;
+  background: #ffeef5;
+  border-radius: 20px;
 }
 
-.bar{
-height:14px;
-width:0%;
-background:#cfe8cf;
-border-radius:20px;
+.bar {
+  height: 14px;
+  width: 0%;
+  background: #cfe8cf;
+  border-radius: 20px;
 }
 
-/* subjects */
-
-.subject{
-background:#fff0f6;
-padding:14px;
-margin:8px 0;
-border-radius:14px;
+/* Subjects */
+.subject {
+  background: #fff0f6;
+  padding: 14px;
+  margin: 8px 0;
+  border-radius: 14px;
 }
 
-/* inputs */
-
-input, textarea{
-padding:10px;
-border-radius:12px;
-border:1px solid #eee;
-width:95%;
-margin:6px 0;
+/* Inputs */
+input,
+textarea {
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #eee;
+  width: 95%;
+  margin: 6px 0;
 }
 
-/* exam boards */
-
-.board{
-background:#f0fff0;
-padding:10px;
-margin:5px 0;
-border-radius:12px;
-font-size:14px;
+/* Exam boards */
+.board {
+  background: #f0fff0;
+  padding: 10px;
+  margin: 5px 0;
+  border-radius: 12px;
+  font-size: 14px;
 }
-
 </style>
 
 </head>
@@ -134,489 +123,238 @@ font-size:14px;
 <body>
 
 <header>
-
 🌸 MyStudyCafe 🍵
-
-<p style="font-size:14px">
-sakura matcha calm revision space
-</p>
-
+<p style="font-size:14px">sakura matcha calm revision space</p>
 </header>
 
-
 <!-- LOGIN -->
-
-<div class="container" id="login">
-
-<div class="card">
-
-<h2>welcome</h2>
-
-<input id="user" placeholder="username">
-
-<button onclick="login()">enter cafe</button>
-
+<div class="container" id="loginDiv">
+  <div class="card">
+    <h2>Welcome</h2>
+    <input id="username" placeholder="Username">
+    <button onclick="login()">Enter Cafe</button>
+  </div>
 </div>
-
-</div>
-
 
 <!-- MAIN -->
-
 <div id="main" class="hidden">
 
-<nav>
+  <nav>
+    <button onclick="showTab('home')">Home</button>
+    <button onclick="showTab('timers')">Timers</button>
+    <button onclick="showTab('subjects')">Subjects</button>
+    <button onclick="showTab('flashcards')">Flashcards</button>
+    <button onclick="showTab('planner')">Planner</button>
+    <button onclick="showTab('checklist')">Checklist</button>
+  </nav>
 
-<button onclick="showTab('home')">home</button>
+  <div class="container">
 
-<button onclick="showTab('timers')">timers</button>
+    <!-- HOME -->
+    <div id="home" class="tab">
+      <div class="card">
+        <h2>Study Streak 🔥</h2>
+        <p id="streak">0 days</p>
+        <button onclick="addStreak()">Studied Today</button>
+      </div>
+    </div>
 
-<button onclick="showTab('subjects')">subjects</button>
+    <!-- TIMERS -->
+    <div id="timers" class="tab hidden">
+      <div class="card">
+        <h2>Pomodoro 🍵</h2>
+        <div class="timer" id="pomodoro">25:00</div>
+        <button onclick="startPomodoro()">Start</button>
+        <button onclick="resetPomodoro()">Reset</button>
+      </div>
 
-<button onclick="showTab('flashcards')">flashcards</button>
+      <div class="card">
+        <h2>Stopwatch ⏱️</h2>
+        <div class="timer" id="stopwatch">00:00</div>
+        <button onclick="startStopwatch()">Start</button>
+        <button onclick="resetStopwatch()">Reset</button>
+      </div>
+    </div>
 
-<button onclick="showTab('planner')">planner</button>
+    <!-- SUBJECTS -->
+    <div id="subjects" class="tab hidden">
+      <div class="card">
+        <h2>GCSE Subjects 📚</h2>
 
-<button onclick="showTab('checklist')">checklist</button>
+        <div class="subject">
+          Maths
+          <div class="progress"><div class="bar" id="mathbar"></div></div>
+          <div class="board">AQA</div>
+          <div class="board">Edexcel</div>
+          <div class="board">OCR</div>
+        </div>
 
-</nav>
+        <div class="subject">
+          Biology
+          <div class="progress"><div class="bar" id="biobar"></div></div>
+          <div class="board">AQA</div>
+          <div class="board">Edexcel</div>
+          <div class="board">OCR</div>
+        </div>
 
+        <div class="subject">
+          English Language
+          <div class="progress"><div class="bar" id="engbar"></div></div>
+          <div class="board">AQA</div>
+          <div class="board">Edexcel</div>
+        </div>
 
-<div class="container">
+        <div class="subject">
+          Chemistry
+          <div class="progress"><div class="bar" id="chembar"></div></div>
+          <div class="board">AQA</div>
+          <div class="board">OCR</div>
+        </div>
 
+        <div class="subject">
+          Physics
+          <div class="progress"><div class="bar" id="physbar"></div></div>
+          <div class="board">AQA</div>
+          <div class="board">OCR</div>
+        </div>
 
-<!-- HOME -->
+      </div>
+    </div>
 
-<div id="home" class="tab">
+    <!-- FLASHCARDS -->
+    <div id="flashcards" class="tab hidden">
+      <div class="card">
+        <h2>Flashcards 🌸</h2>
+        <input id="q" placeholder="Question">
+        <input id="a" placeholder="Answer">
+        <button onclick="addFlashcard()">Add</button>
+        <div id="cards"></div>
+      </div>
+    </div>
 
-<div class="card">
+    <!-- PLANNER -->
+    <div id="planner" class="tab hidden">
+      <div class="card">
+        <h2>Daily Plan 🍃</h2>
+        <textarea id="plan"></textarea>
+        <button onclick="savePlan()">Save</button>
+      </div>
+    </div>
 
-<h2>study streak 🔥</h2>
+    <!-- CHECKLIST -->
+    <div id="checklist" class="tab hidden">
+      <div class="card">
+        <h2>Revision Checklist 🌸</h2>
+        <input id="task">
+        <button onclick="addTask()">Add</button>
+        <ul id="list"></ul>
+        <div class="progress">
+          <div class="bar" id="mainbar"></div>
+        </div>
+        <p id="percent">0%</p>
+      </div>
+    </div>
 
-<p id="streak">0 days</p>
-
-<button onclick="addStreak()">studied today</button>
-
+  </div>
 </div>
-
-</div>
-
-
-<!-- TIMERS -->
-
-<div id="timers" class="tab hidden">
-
-<div class="card">
-
-<h2>pomodoro 🍵</h2>
-
-<div class="timer" id="pomodoro">25:00</div>
-
-<button onclick="startPomodoro()">start</button>
-
-<button onclick="resetPomodoro()">reset</button>
-
-</div>
-
-
-<div class="card">
-
-<h2>stopwatch ⏱️</h2>
-
-<div class="timer" id="stopwatch">00:00</div>
-
-<button onclick="startStopwatch()">start</button>
-
-<button onclick="resetStopwatch()">reset</button>
-
-</div>
-
-</div>
-
-
-<!-- SUBJECTS -->
-
-<div id="subjects" class="tab hidden">
-
-<div class="card">
-
-<h2>gcse subjects 📚</h2>
-
-
-<div class="subject">
-
-maths
-
-<div class="progress">
-<div class="bar" id="mathbar"></div>
-</div>
-
-<div class="board">AQA</div>
-<div class="board">Edexcel</div>
-<div class="board">OCR</div>
-
-</div>
-
-
-<div class="subject">
-
-biology
-
-<div class="progress">
-<div class="bar" id="biobar"></div>
-</div>
-
-<div class="board">AQA</div>
-<div class="board">Edexcel</div>
-<div class="board">OCR</div>
-
-</div>
-
-
-<div class="subject">
-
-english language
-
-<div class="progress">
-<div class="bar" id="engbar"></div>
-</div>
-
-<div class="board">AQA</div>
-<div class="board">Edexcel</div>
-
-</div>
-
-
-<div class="subject">
-
-chemistry
-
-<div class="progress">
-<div class="bar" id="chembar"></div>
-</div>
-
-<div class="board">AQA</div>
-<div class="board">OCR</div>
-
-</div>
-
-
-<div class="subject">
-
-physics
-
-<div class="progress">
-<div class="bar" id="physbar"></div>
-</div>
-
-<div class="board">AQA</div>
-<div class="board">OCR</div>
-
-</div>
-
-
-</div>
-
-</div>
-
-
-<!-- FLASHCARDS -->
-
-<div id="flashcards" class="tab hidden">
-
-<div class="card">
-
-<h2>flashcards 🌸</h2>
-
-<input id="q" placeholder="question">
-
-<input id="a" placeholder="answer">
-
-<button onclick="addFlashcard()">add</button>
-
-<div id="cards"></div>
-
-</div>
-
-</div>
-
-
-<!-- PLANNER -->
-
-<div id="planner" class="tab hidden">
-
-<div class="card">
-
-<h2>daily plan 🍃</h2>
-
-<textarea id="plan"></textarea>
-
-<button onclick="savePlan()">save</button>
-
-</div>
-
-</div>
-
-
-<!-- CHECKLIST -->
-
-<div id="checklist" class="tab hidden">
-
-<div class="card">
-
-<h2>revision checklist 🌸</h2>
-
-<input id="task">
-
-<button onclick="addTask()">add</button>
-
-<ul id="list"></ul>
-
-<div class="progress">
-
-<div class="bar" id="mainbar"></div>
-
-</div>
-
-<p id="percent">0%</p>
-
-</div>
-
-</div>
-
-
-</div>
-
-</div>
-
 
 <script>
+// Login
+const loginDiv = document.getElementById("loginDiv");
+const mainDiv = document.getElementById("main");
+const usernameInput = document.getElementById("username");
 
-/* login */
-
-function login(){
-
-localStorage.setItem("user",user.value);
-
-login.style.display="none";
-
-main.classList.remove("hidden");
-
+function login() {
+  const name = usernameInput.value.trim();
+  if (!name) return alert("Please enter a username!");
+  localStorage.setItem("user", name);
+  loginDiv.classList.add("hidden");
+  mainDiv.classList.remove("hidden");
 }
 
-if(localStorage.getItem("user")){
-
-login.style.display="none";
-
-main.classList.remove("hidden");
-
+if (localStorage.getItem("user")) {
+  loginDiv.classList.add("hidden");
+  mainDiv.classList.remove("hidden");
 }
 
-
-/* tabs */
-
-function showTab(id){
-
-document.querySelectorAll(".tab")
-
-.forEach(t=>t.classList.add("hidden"));
-
-document.getElementById(id)
-
-.classList.remove("hidden");
-
+// Tabs
+function showTab(id) {
+  document.querySelectorAll(".tab").forEach(t => t.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
 }
 
-
-/* streak */
-
-let streak=localStorage.getItem("streak")||0;
-
-streakBox();
-
-function addStreak(){
-
-streak++;
-
-localStorage.setItem("streak",streak);
-
-streakBox();
-
+// Streak
+let streak = parseInt(localStorage.getItem("streak")) || 0;
+function updateStreak() { document.getElementById("streak").innerHTML = streak + " days"; }
+updateStreak();
+function addStreak() {
+  streak++;
+  localStorage.setItem("streak", streak);
+  updateStreak();
 }
 
-function streakBox(){
+// Pomodoro
+let pTime = 1500, pRun = false;
+function startPomodoro() {
+  if (pRun) return;
+  pRun = true;
+  let interval = setInterval(() => {
+    let m = Math.floor(pTime / 60);
+    let s = pTime % 60;
+    document.getElementById("pomodoro").innerHTML = m + ":" + (s < 10 ? "0" : "") + s;
+    pTime--;
+    if (pTime < 0) { clearInterval(interval); pRun = false; }
+  }, 1000);
+}
+function resetPomodoro() { pTime = 1500; document.getElementById("pomodoro").innerHTML = "25:00"; pRun = false; }
 
-document.getElementById("streak")
+// Stopwatch
+let sTime = 0, sRun = false;
+function startStopwatch() {
+  if (sRun) return;
+  sRun = true;
+  setInterval(() => {
+    sTime++;
+    let m = Math.floor(sTime/60), s = sTime%60;
+    document.getElementById("stopwatch").innerHTML = (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+  },1000);
+}
+function resetStopwatch() { sTime=0; document.getElementById("stopwatch").innerHTML="00:00"; }
 
-.innerHTML=streak+" days";
-
+// Checklist
+let total=0, done=0;
+function addTask() {
+  let t = document.getElementById("task").value;
+  if (!t) return;
+  let li = document.createElement("li");
+  let c = document.createElement("input");
+  c.type = "checkbox";
+  c.onclick = () => { done += c.checked?1:-1; updateChecklist(); };
+  li.appendChild(c);
+  li.append(" "+t);
+  document.getElementById("list").appendChild(li);
+  total++;
+  updateChecklist();
+}
+function updateChecklist() {
+  let p = Math.round(done/total*100)||0;
+  document.getElementById("mainbar").style.width = p+"%";
+  document.getElementById("percent").innerHTML = p+"% complete";
 }
 
-
-/* pomodoro */
-
-let p=1500;
-
-let pr=false;
-
-function startPomodoro(){
-
-if(pr) return;
-
-pr=true;
-
-let i=setInterval(()=>{
-
-let m=Math.floor(p/60);
-
-let s=p%60;
-
-pomodoro.innerHTML=m+":"+
-
-(s<10?"0":"")+s;
-
-p--;
-
-if(p<0){
-
-clearInterval(i);
-
-pr=false;
-
+// Flashcards
+function addFlashcard() {
+  let div = document.createElement("div");
+  div.className="card";
+  div.innerHTML="<b>"+document.getElementById("q").value+"</b><br>"+document.getElementById("a").value;
+  document.getElementById("cards").appendChild(div);
 }
 
-},1000);
-
-}
-
-function resetPomodoro(){
-
-p=1500;
-
-pomodoro.innerHTML="25:00";
-
-pr=false;
-
-}
-
-
-/* stopwatch */
-
-let s=0;
-
-let sr=false;
-
-function startStopwatch(){
-
-if(sr) return;
-
-sr=true;
-
-setInterval(()=>{
-
-s++;
-
-let m=Math.floor(s/60);
-
-let sec=s%60;
-
-stopwatch.innerHTML=
-
-(m<10?"0":"")+m+":"+
-
-(sec<10?"0":"")+sec;
-
-},1000);
-
-}
-
-function resetStopwatch(){
-
-s=0;
-
-stopwatch.innerHTML="00:00";
-
-}
-
-
-/* checklist */
-
-let total=0;
-
-let done=0;
-
-function addTask(){
-
-let t=task.value;
-
-if(!t) return;
-
-let li=document.createElement("li");
-
-let c=document.createElement("input");
-
-c.type="checkbox";
-
-c.onclick=()=>{
-
-done+=c.checked?1:-1;
-
-update();
-
-};
-
-li.appendChild(c);
-
-li.append(" "+t);
-
-list.appendChild(li);
-
-total++;
-
-update();
-
-}
-
-function update(){
-
-let p=Math.round(done/total*100)||0;
-
-mainbar.style.width=p+"%";
-
-percent.innerHTML=p+"% complete";
-
-}
-
-
-/* flashcards */
-
-function addFlashcard(){
-
-let div=document.createElement("div");
-
-div.className="card";
-
-div.innerHTML="<b>"+q.value+"</b><br>"+a.value;
-
-cards.appendChild(div);
-
-}
-
-
-/* planner */
-
-plan.value=
-
-localStorage.getItem("plan")||"";
-
-function savePlan(){
-
-localStorage.setItem("plan",plan.value);
-
-}
+// Planner
+document.getElementById("plan").value = localStorage.getItem("plan")||"";
+function savePlan() { localStorage.setItem("plan",document.getElementById("plan").value); }
 
 </script>
 
 </body>
-
 </html>
