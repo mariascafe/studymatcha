@@ -2,47 +2,129 @@
 <html>
 
 <head>
-<title>Matcha Study Cafe</title>
+
+<title>MyStudyCafe</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
 
 body{
-font-family: Arial;
-background:#f3f7f1;
 margin:0;
-color:#2d3a2d;
+font-family:'Quicksand',sans-serif;
+background:#fffaf5;
+color:#5a4a4a;
 }
+
+/* header */
 
 header{
-background:#dce8d4;
-padding:30px;
+background:#f7c6d9;
+padding:28px;
 text-align:center;
-font-size:28px;
+font-size:32px;
+letter-spacing:2px;
 }
 
+/* nav */
+
+nav{
+display:flex;
+justify-content:center;
+gap:10px;
+flex-wrap:wrap;
+background:#cfe8cf;
+padding:12px;
+}
+
+nav button{
+border:none;
+background:white;
+padding:9px 15px;
+border-radius:20px;
+cursor:pointer;
+font-size:14px;
+transition:0.2s;
+}
+
+nav button:hover{
+background:#fff0f6;
+}
+
+/* layout */
+
 .container{
-max-width:800px;
+max-width:950px;
 margin:auto;
 padding:20px;
 }
 
+/* cards */
+
 .card{
 background:white;
 padding:20px;
-margin:15px 0;
-border-radius:12px;
+margin:18px 0;
+border-radius:22px;
+box-shadow:0 6px 14px rgba(0,0,0,0.05);
 }
 
-button{
-background:#dce8d4;
-border:none;
-padding:8px 12px;
-border-radius:8px;
+/* hidden */
+
+.hidden{
+display:none;
 }
+
+/* timer */
 
 .timer{
-font-size:30px;
+font-size:40px;
 text-align:center;
+margin:12px;
+}
+
+/* progress */
+
+.progress{
+height:14px;
+background:#ffeef5;
+border-radius:20px;
+}
+
+.bar{
+height:14px;
+width:0%;
+background:#cfe8cf;
+border-radius:20px;
+}
+
+/* subjects */
+
+.subject{
+background:#fff0f6;
+padding:14px;
+margin:8px 0;
+border-radius:14px;
+}
+
+/* inputs */
+
+input, textarea{
+padding:10px;
+border-radius:12px;
+border:1px solid #eee;
+width:95%;
+margin:6px 0;
+}
+
+/* exam boards */
+
+.board{
+background:#f0fff0;
+padding:10px;
+margin:5px 0;
+border-radius:12px;
+font-size:14px;
 }
 
 </style>
@@ -52,56 +134,484 @@ text-align:center;
 <body>
 
 <header>
-🍵 Matcha Study Cafe
+
+🌸 MyStudyCafe 🍵
+
+<p style="font-size:14px">
+sakura matcha calm revision space
+</p>
+
 </header>
+
+
+<!-- LOGIN -->
+
+<div class="container" id="login">
+
+<div class="card">
+
+<h2>welcome</h2>
+
+<input id="user" placeholder="username">
+
+<button onclick="login()">enter cafe</button>
+
+</div>
+
+</div>
+
+
+<!-- MAIN -->
+
+<div id="main" class="hidden">
+
+<nav>
+
+<button onclick="showTab('home')">home</button>
+
+<button onclick="showTab('timers')">timers</button>
+
+<button onclick="showTab('subjects')">subjects</button>
+
+<button onclick="showTab('flashcards')">flashcards</button>
+
+<button onclick="showTab('planner')">planner</button>
+
+<button onclick="showTab('checklist')">checklist</button>
+
+</nav>
+
 
 <div class="container">
 
-<div class="card">
 
-<h2>Study Timer</h2>
+<!-- HOME -->
 
-<div class="timer" id="time">
-25:00
-</div>
-
-<button onclick="startTimer()">
-start
-</button>
-
-</div>
+<div id="home" class="tab">
 
 <div class="card">
 
-<h2>Subjects</h2>
+<h2>study streak 🔥</h2>
 
-<p>Maths</p>
-<p>English</p>
-<p>Science</p>
-<p>History</p>
+<p id="streak">0 days</p>
+
+<button onclick="addStreak()">studied today</button>
+
+</div>
+
+</div>
+
+
+<!-- TIMERS -->
+
+<div id="timers" class="tab hidden">
+
+<div class="card">
+
+<h2>pomodoro 🍵</h2>
+
+<div class="timer" id="pomodoro">25:00</div>
+
+<button onclick="startPomodoro()">start</button>
+
+<button onclick="resetPomodoro()">reset</button>
+
+</div>
+
+
+<div class="card">
+
+<h2>stopwatch ⏱️</h2>
+
+<div class="timer" id="stopwatch">00:00</div>
+
+<button onclick="startStopwatch()">start</button>
+
+<button onclick="resetStopwatch()">reset</button>
 
 </div>
 
 </div>
+
+
+<!-- SUBJECTS -->
+
+<div id="subjects" class="tab hidden">
+
+<div class="card">
+
+<h2>gcse subjects 📚</h2>
+
+
+<div class="subject">
+
+maths
+
+<div class="progress">
+<div class="bar" id="mathbar"></div>
+</div>
+
+<div class="board">AQA</div>
+<div class="board">Edexcel</div>
+<div class="board">OCR</div>
+
+</div>
+
+
+<div class="subject">
+
+biology
+
+<div class="progress">
+<div class="bar" id="biobar"></div>
+</div>
+
+<div class="board">AQA</div>
+<div class="board">Edexcel</div>
+<div class="board">OCR</div>
+
+</div>
+
+
+<div class="subject">
+
+english language
+
+<div class="progress">
+<div class="bar" id="engbar"></div>
+</div>
+
+<div class="board">AQA</div>
+<div class="board">Edexcel</div>
+
+</div>
+
+
+<div class="subject">
+
+chemistry
+
+<div class="progress">
+<div class="bar" id="chembar"></div>
+</div>
+
+<div class="board">AQA</div>
+<div class="board">OCR</div>
+
+</div>
+
+
+<div class="subject">
+
+physics
+
+<div class="progress">
+<div class="bar" id="physbar"></div>
+</div>
+
+<div class="board">AQA</div>
+<div class="board">OCR</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<!-- FLASHCARDS -->
+
+<div id="flashcards" class="tab hidden">
+
+<div class="card">
+
+<h2>flashcards 🌸</h2>
+
+<input id="q" placeholder="question">
+
+<input id="a" placeholder="answer">
+
+<button onclick="addFlashcard()">add</button>
+
+<div id="cards"></div>
+
+</div>
+
+</div>
+
+
+<!-- PLANNER -->
+
+<div id="planner" class="tab hidden">
+
+<div class="card">
+
+<h2>daily plan 🍃</h2>
+
+<textarea id="plan"></textarea>
+
+<button onclick="savePlan()">save</button>
+
+</div>
+
+</div>
+
+
+<!-- CHECKLIST -->
+
+<div id="checklist" class="tab hidden">
+
+<div class="card">
+
+<h2>revision checklist 🌸</h2>
+
+<input id="task">
+
+<button onclick="addTask()">add</button>
+
+<ul id="list"></ul>
+
+<div class="progress">
+
+<div class="bar" id="mainbar"></div>
+
+</div>
+
+<p id="percent">0%</p>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
 
 <script>
 
-let time=1500;
+/* login */
 
-function startTimer(){
+function login(){
 
-setInterval(function(){
+localStorage.setItem("user",user.value);
 
-let m=Math.floor(time/60);
+login.style.display="none";
 
-let s=time%60;
+main.classList.remove("hidden");
 
-document.getElementById("time").innerHTML=
-m+":"+(s<10?"0":"")+s;
+}
 
-time--;
+if(localStorage.getItem("user")){
+
+login.style.display="none";
+
+main.classList.remove("hidden");
+
+}
+
+
+/* tabs */
+
+function showTab(id){
+
+document.querySelectorAll(".tab")
+
+.forEach(t=>t.classList.add("hidden"));
+
+document.getElementById(id)
+
+.classList.remove("hidden");
+
+}
+
+
+/* streak */
+
+let streak=localStorage.getItem("streak")||0;
+
+streakBox();
+
+function addStreak(){
+
+streak++;
+
+localStorage.setItem("streak",streak);
+
+streakBox();
+
+}
+
+function streakBox(){
+
+document.getElementById("streak")
+
+.innerHTML=streak+" days";
+
+}
+
+
+/* pomodoro */
+
+let p=1500;
+
+let pr=false;
+
+function startPomodoro(){
+
+if(pr) return;
+
+pr=true;
+
+let i=setInterval(()=>{
+
+let m=Math.floor(p/60);
+
+let s=p%60;
+
+pomodoro.innerHTML=m+":"+
+
+(s<10?"0":"")+s;
+
+p--;
+
+if(p<0){
+
+clearInterval(i);
+
+pr=false;
+
+}
 
 },1000);
+
+}
+
+function resetPomodoro(){
+
+p=1500;
+
+pomodoro.innerHTML="25:00";
+
+pr=false;
+
+}
+
+
+/* stopwatch */
+
+let s=0;
+
+let sr=false;
+
+function startStopwatch(){
+
+if(sr) return;
+
+sr=true;
+
+setInterval(()=>{
+
+s++;
+
+let m=Math.floor(s/60);
+
+let sec=s%60;
+
+stopwatch.innerHTML=
+
+(m<10?"0":"")+m+":"+
+
+(sec<10?"0":"")+sec;
+
+},1000);
+
+}
+
+function resetStopwatch(){
+
+s=0;
+
+stopwatch.innerHTML="00:00";
+
+}
+
+
+/* checklist */
+
+let total=0;
+
+let done=0;
+
+function addTask(){
+
+let t=task.value;
+
+if(!t) return;
+
+let li=document.createElement("li");
+
+let c=document.createElement("input");
+
+c.type="checkbox";
+
+c.onclick=()=>{
+
+done+=c.checked?1:-1;
+
+update();
+
+};
+
+li.appendChild(c);
+
+li.append(" "+t);
+
+list.appendChild(li);
+
+total++;
+
+update();
+
+}
+
+function update(){
+
+let p=Math.round(done/total*100)||0;
+
+mainbar.style.width=p+"%";
+
+percent.innerHTML=p+"% complete";
+
+}
+
+
+/* flashcards */
+
+function addFlashcard(){
+
+let div=document.createElement("div");
+
+div.className="card";
+
+div.innerHTML="<b>"+q.value+"</b><br>"+a.value;
+
+cards.appendChild(div);
+
+}
+
+
+/* planner */
+
+plan.value=
+
+localStorage.getItem("plan")||"";
+
+function savePlan(){
+
+localStorage.setItem("plan",plan.value);
 
 }
 
