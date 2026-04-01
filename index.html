@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html>
 
+<head>
+<title>Matcha Study Cafe</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#f3f7f1;
+margin:0;
+color:#2d3a2d;
+}
+
+header{
+background:#dce8d4;
+padding:30px;
+text-align:center;
+font-size:28px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin:15px 0;
+border-radius:12px;
+}
+
+button{
+background:#dce8d4;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+}
+
+.timer{
+font-size:30px;
+text-align:center;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🍵 Matcha Study Cafe
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Study Timer</h2>
+
+<div class="timer" id="time">
+25:00
+</div>
+
+<button onclick="startTimer()">
+start
+</button>
+
+</div>
+
+<div class="card">
+
+<h2>Subjects</h2>
+
+<p>Maths</p>
+<p>English</p>
+<p>Science</p>
+<p>History</p>
+
+</div>
+
+</div>
+
+<script>
+
+let time=1500;
+
+function startTimer(){
+
+setInterval(function(){
+
+let m=Math.floor(time/60);
+
+let s=time%60;
+
+document.getElementById("time").innerHTML=
+m+":"+(s<10?"0":"")+s;
+
+time--;
+
+},1000);
+
+}
+
+</script>
+
+</body>
+
+</html>
